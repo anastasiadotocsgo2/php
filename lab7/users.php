@@ -5,7 +5,8 @@ use App\Classes\User;
 use App\Classes\SuperUser;
 
 spl_autoload_register(function (string $className): void {
-    $file = __DIR__ . '/' . str_replace('\\', '/', $className) . '.php';
+    $classPath = str_replace('App\\', 'src/', $className);
+    $file = __DIR__ . '/' . str_replace('\\', '/', $classPath) . '.php';
     
     if (file_exists($file)) {
         require $file;
