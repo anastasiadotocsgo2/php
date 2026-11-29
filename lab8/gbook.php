@@ -14,12 +14,14 @@ declare(strict_types=1);
 */
 require_once 'config.php';
 
+// Подключение к БД
 $link = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 if (!$link) {
     die('Ошибка подключения: ' . mysqli_connect_error());
 }
 mysqli_set_charset($link, DB_CHARSET);
 
+// Обработка добавления записи (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = mysqli_real_escape_string($link, htmlspecialchars(trim($_POST['name'] ?? '')));
     $email = mysqli_real_escape_string($link, htmlspecialchars(trim($_POST['email'] ?? '')));
@@ -28,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($name) && !empty($msg)) {
         $sql = "INSERT INTO msgs (name, email, msg) VALUES ('$name', '$email', '$msg')";
         mysqli_query($link, $sql);
+        // Перезапрос страницы
         header("Location: " . $_SERVER['PHP_SELF']);
         exit;
     }
@@ -45,7 +48,8 @@ if (isset($_GET['del'])) {
     if ($id > 0) {
         $sql = "DELETE FROM msgs WHERE id = $id";
         mysqli_query($link, $sql);
-        header("Location: " . PHP_SELF);
+        // Перезапрос страницы (ИСПРАВЛЕНО ЗДЕСЬ)
+        header("Location: " . $_SERVER['PHP_SELF']);
         exit;
     }
 }
@@ -100,6 +104,7 @@ if ($num > 0) {
         }
         echo "<p>" . nl2br(htmlspecialchars($row['msg'])) . "</p>";
         
+        // Ссылка на удаление с подтверждением
         echo "<div style='text-align: right;'>";
         echo "<a href='?del={$row['id']}' onclick=\"return confirm('Вы уверены, что хотите удалить это сообщение?');\">Удалить</a>";
         echo "</div>";
