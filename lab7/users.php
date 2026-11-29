@@ -1,11 +1,16 @@
 <?php
 declare(strict_types=1);
 
-require 'src/Classes/User.php';
-require 'src/Classes/SuperUser.php';
-
 use App\Classes\User;
 use App\Classes\SuperUser;
+
+spl_autoload_register(function (string $className): void {
+    $file = __DIR__ . '/' . str_replace('\\', '/', $className) . '.php';
+    
+    if (file_exists($file)) {
+        require $file;
+    }
+});
 
 $user1 = new User('Иван', 'ivan_01', 'pass123');
 $user2 = new User('Анна', 'anna_02', 'qwerty');
