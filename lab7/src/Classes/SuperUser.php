@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace App\Classes;
 
-require_once 'User.php';
-
 /**
  * Класс SuperUser наследуется от User и имеет роль.
  */
