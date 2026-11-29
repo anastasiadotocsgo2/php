@@ -1,38 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Classes;
+require 'src/Classes/User.php';
 
-/**
- * Класс User представляет обычного пользователя.
- */
-class User
-{
-    public string $name;
-    public string $login;
-    private string $password;
+use App\Classes\User;
 
-    /**
-     * Конструктор класса User с продвижением свойств (PHP 8.0+).
-     * 
-     * @param string $name Имя пользователя.
-     * @param string $login Логин пользователя.
-     * @param string $password Пароль пользователя.
-     */
-    public function __construct(string $name, string $login, string $password)
-    {
-        $this->name = $name;
-        $this->login = $login;
-        $this->password = $password;
-    }
+$user1 = new User('Иван', 'ivan_01', 'pass123');
+$user2 = new User('Анна', 'anna_02', 'qwerty');
+$user3 = new User('Петр', 'petr_03', '12345');
 
-    public function showInfo(): void
-    {
-        echo "Пользователь: {$this->name} (Логин: {$this->login})<br>";
-    }
-
-    public function __destruct()
-    {
-        echo "Пользователь {$this->login} удален.<br>";
-    }
-}
+$user1->showInfo();
+$user2->showInfo();
+$user3->showInfo();
