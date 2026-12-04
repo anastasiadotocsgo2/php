@@ -36,7 +36,9 @@ switch($id){
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <meta charset="UTF-8">
     <title><?= $title ?></title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
